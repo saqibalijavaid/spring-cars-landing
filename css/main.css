@@ -263,6 +263,11 @@ a { color: inherit; text-decoration: none; }
 
 .header__cta { display: flex; align-items: center; gap: var(--s-4); }
 
+/* The Reserve button inside .nav belongs to the mobile panel only — on desktop
+   the one in .header__cta is the single call to action. Without this there are
+   two identical buttons side by side in the header. */
+.nav > .btn { display: none; }
+
 .header__tel {
   font-size: var(--t-small);
   font-weight: 600;
@@ -282,6 +287,12 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   padding: 0;
   place-items: center;
+  /* place-items alone leaves align-content at its default, which stretches the
+     three implicit rows to fill the 42px button and pushes the bars ~14px
+     apart. The open-state transform only lifts them 5.5px, so they rotate but
+     never meet and the X renders as a chevron. Sizing the rows to their
+     content and centring the block keeps the spacing at 5.5px. */
+  place-content: center;
 }
 .burger span {
   display: block;
@@ -845,6 +856,19 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 860px) {
+  /* A non-none backdrop-filter makes an element the containing block for its
+     fixed-position descendants. With it on, the nav panel below resolves
+     `inset: 0` against the header's own box — a 4.5rem strip — so it paints a
+     band across the top and spills its links over the page instead of
+     covering it. The blur is a desktop nicety; drop it here and make the bar
+     solid so the panel can size to the viewport. */
+  .header,
+  .header.is-stuck {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg);
+  }
+
   .nav {
     position: fixed;
     inset: 0;
@@ -862,7 +886,7 @@ a { color: inherit; text-decoration: none; }
   .nav__links a { font-size: 1.4rem; color: var(--text); font-weight: 500; }
   .nav__links a::after { display: none; }
 
-  .nav .btn { padding: 0.85rem 2rem; }
+  .nav > .btn { display: inline-flex; padding: 0.85rem 2rem; }
 
   .burger { display: grid; z-index: 120; }
   .header__tel { display: none; }

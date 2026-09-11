@@ -196,6 +196,24 @@ number and the Book button below 860px and leaves only the burger, so it is
 correct at every width. If the header needs slimming, change the CSS rather
 than deleting markup the navigation depends on.
 
+**Two layout traps in the header, both already fixed — don't undo them:**
+
+- `.header` carries `backdrop-filter` on desktop, and a non-`none`
+  backdrop-filter makes an element the *containing block for fixed-position
+  descendants*. The mobile nav panel is `position: fixed; inset: 0`, so with
+  the blur active it sizes to the header's 4.5rem strip instead of the
+  viewport — painting a band across the top and spilling its links over the
+  page. The 860px media query turns the blur off and makes the bar solid.
+- `.burger` needs `place-content: center` as well as `place-items: center`.
+  Without it `align-content` defaults to stretch, the three implicit rows
+  expand to fill the 42px button, and the bars end up ~14px apart while the
+  open-state transform only lifts them 5.5px — so the close icon renders as a
+  chevron rather than an X.
+
+There are two "Book a car" buttons in the markup by design: one inside `.nav`
+for the mobile panel, one in `.header__cta` for desktop. `.nav > .btn` is
+hidden above 860px so only one is ever visible.
+
 ## Waiting on the client
 
 Ranked by how much each unblocks. Full list and reasoning in `RESEARCH.md`.
