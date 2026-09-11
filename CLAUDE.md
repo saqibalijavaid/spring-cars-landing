@@ -214,6 +214,23 @@ There are two "Book a car" buttons in the markup by design: one inside `.nav`
 for the mobile panel, one in `.header__cta` for desktop. `.nav > .btn` is
 hidden above 860px so only one is ever visible.
 
+## Deployment
+
+Live at **https://spring-cars-landing.vercel.app**, hosted on Vercel and
+connected to the GitHub repo. **Pushing to `main` is the deploy.** Do not run
+`vercel deploy` by hand — it creates a production deployment that does not
+correspond to a commit.
+
+The long `…-saqib-ali-javaids-projects.vercel.app` URLs are SSO-protected and
+will prompt a stranger to log in. The short alias is the one to share.
+
+`robots.txt`, the `noindex` meta tag in `index.html`, and the `X-Robots-Tag`
+header in `vercel.json` are **intentional, not leftovers**. Spring Cars has no
+website, so an indexed prototype carrying their real name, address, phone and
+LocalBusiness schema could become their de-facto web presence without consent —
+and the nine `Rs ——` placeholders are not theirs to publish. Remove all three
+only when the client has approved going live.
+
 ## Waiting on the client
 
 Ranked by how much each unblocks. Full list and reasoning in `RESEARCH.md`.

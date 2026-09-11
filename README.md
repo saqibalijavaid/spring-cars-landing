@@ -1,5 +1,7 @@
 # Spring Cars — landing page
 
+**Live:** https://spring-cars-landing.vercel.app
+
 A single-page site for **Spring Cars**, a private hire and chauffeur service on
 Canal Park, Gulberg 2, Lahore. Plain HTML, CSS and JavaScript — no framework,
 no build step, no dependencies. Open `index.html` and it runs.
@@ -13,6 +15,23 @@ css/main.css        Layout and components. Reads tokens only — no literal colo
 js/app.js           Mobile nav, scroll reveals, WhatsApp booking
 RESEARCH.md         What is known about the business, and what still isn't
 ```
+
+---
+
+## Deployment
+
+Hosted on Vercel, wired to this repository. **Pushing to `main` deploys** —
+there is no manual step, and nothing should ever be shipped with
+`vercel deploy` from a laptop, or production stops matching `main`.
+
+The site is deliberately kept out of search while it is an unapproved
+prototype: `robots.txt`, a `noindex` meta tag, and an `X-Robots-Tag` header
+from `vercel.json`. The URL still works perfectly when sent to someone
+directly. Remove all three once the client approves going live.
+
+Note the long `…-saqib-ali-javaids-projects.vercel.app` deployment URLs sit
+behind Vercel SSO and will ask a stranger to log in. Always share the short
+alias above.
 
 ---
 
