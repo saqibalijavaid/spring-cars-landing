@@ -1,0 +1,7 @@
+# This is an unapproved sales prototype for a real business that currently has
+# no website. Keeping it out of search stops it becoming their de-facto web
+# presence without their consent, and stops them finding it before the pitch.
+# Remove this file only once the client has approved going live.
+
+User-agent: *
+Disallow: /
