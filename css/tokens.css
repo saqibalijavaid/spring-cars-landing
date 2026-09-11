@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Spring Cars — design tokens
+   --------------------------------------------------------------------------
+   Every colour, size and easing used anywhere in main.css resolves to a
+   variable declared here. main.css contains no literal colour values, which
+   is what makes the theme swappable later (see "Adding a light mode" below).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Brand -------------------------------------------------------------
+     Taken off their own storefront signage: near-black fascia, lime green
+     logo. The green is loud, so it is used as an accent only — never as a
+     background for large areas. */
+  --accent:        #a8ff35;
+  --accent-hover:  #b9ff5e;
+  --accent-ink:    #0a0c0b;   /* text sitting on top of --accent */
+  --accent-wash:   rgba(168, 255, 53, 0.10);
+  --accent-line:   rgba(168, 255, 53, 0.28);
+
+  /* --- Surfaces ---------------------------------------------------------- */
+  --bg:            #0a0c0b;
+  --surface:       #101413;
+  --surface-2:     #151a18;
+  --surface-3:     #1b211e;
+
+  /* --- Lines ------------------------------------------------------------- */
+  --line:          #1f2623;
+  --line-strong:   #2c3531;
+
+  /* --- Text -------------------------------------------------------------- */
+  --text:          #eef2ee;
+  --text-muted:    #9ba79f;
+  --text-faint:    #6a766f;
+
+  /* --- Status ------------------------------------------------------------ */
+  --live:          #4ade80;
+
+  /* Faint highlight used for the hero bloom. Barely visible by design — it
+     stops the top-right corner going flat without reading as a gradient. */
+  --sheen:         rgba(255, 255, 255, 0.035);
+
+  /* --- Typography --------------------------------------------------------
+     Archivo is a grotesk with enough width variation to set tight headlines
+     without feeling like a template. System stack carries it if the webfont
+     fails, and the fallback metrics are close enough not to reflow badly. */
+  --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid scale — every step interpolates between a 360px and a 1400px
+     viewport, so there are no jumps between breakpoints. */
+  --t-display: clamp(2.6rem, 1.55rem + 4.6vw, 5.6rem);
+  --t-h2:      clamp(1.85rem, 1.35rem + 2.1vw, 3rem);
+  --t-h3:      clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem);
+  --t-lead:    clamp(1.05rem, 0.98rem + 0.36vw, 1.28rem);
+  --t-body:    1rem;
+  --t-small:   0.875rem;
+  --t-micro:   0.75rem;
+
+  /* --- Space ------------------------------------------------------------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  --section-y: clamp(4rem, 2.6rem + 6vw, 8rem);
+  --gutter:    clamp(1.15rem, 0.6rem + 2.4vw, 2.5rem);
+  --measure:   1240px;
+
+  /* --- Shape ------------------------------------------------------------- */
+  --r-sm: 6px;
+  --r:    10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease:      cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --fast:      140ms;
+  --med:       260ms;
+  --slow:      620ms;
+
+  /* --- Depth ------------------------------------------------------------- */
+  --shadow:    0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Adding a light mode later
+   --------------------------------------------------------------------------
+   Nothing else needs to change. Uncomment the block below, fill in the
+   values, and the whole site follows — main.css only ever reads variables.
+
+   To wire up a toggle you need three things:
+     1. this block,
+     2. a button that sets document.documentElement.dataset.theme,
+     3. an inline script in <head> that reads localStorage before first paint
+        so the page doesn't flash the wrong theme.
+
+   The markup is already prepared for it: <html> carries data-theme="dark".
+
+   [data-theme="light"] {
+     color-scheme: light;
+     --bg:          #ffffff;
+     --surface:     #f6f7f5;
+     --surface-2:   #eef0ed;
+     --surface-3:   #e5e8e3;
+     --line:        #e0e4df;
+     --line-strong: #c9d0c8;
+     --text:        #10130f;
+     --text-muted:  #55605a;
+     --text-faint:  #7d8880;
+     --accent:      #5c9c00;   the signage lime is unreadable on white,
+     --accent-hover:#4d8400;   so the light theme darkens it to hold contrast
+     --accent-ink:  #ffffff;
+     --accent-wash: rgba(92, 156, 0, 0.09);
+     --accent-line: rgba(92, 156, 0, 0.30);
+     --sheen:       rgba(16, 19, 15, 0.04);
+     --live:        #16a34a;
+     --shadow:      0 1px 2px rgba(16, 19, 15, 0.06), 0 8px 24px rgba(16, 19, 15, 0.07);
+     --shadow-lg:   0 2px 4px rgba(16, 19, 15, 0.07), 0 24px 60px rgba(16, 19, 15, 0.12);
+   }
+   ========================================================================== */
