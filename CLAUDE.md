@@ -216,7 +216,7 @@ hidden above 860px so only one is ever visible.
 
 ## Deployment
 
-Live at **https://spring-cars-landing.vercel.app**, hosted on Vercel and
+Live at **https://springcars.vercel.app**, hosted on Vercel and
 connected to the GitHub repo. **Pushing to `main` is the deploy.** Do not run
 `vercel deploy` by hand — it creates a production deployment that does not
 correspond to a commit.

@@ -1,6 +1,6 @@
 # Spring Cars — landing page
 
-**Live:** https://spring-cars-landing.vercel.app
+**Live:** https://springcars.vercel.app
 
 A single-page site for **Spring Cars**, a private hire and chauffeur service on
 Canal Park, Gulberg 2, Lahore. Plain HTML, CSS and JavaScript — no framework,
