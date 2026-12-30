@@ -1,17 +1,29 @@
-# Spring Cars — landing page
+# Spring Cars: landing page
 
 **Live:** https://springcars.vercel.app
 
 A single-page site for **Spring Cars**, a private hire and chauffeur service on
-Canal Park, Gulberg 2, Lahore. Plain HTML, CSS and JavaScript — no framework,
+Canal Park, Gulberg 2, Lahore. Plain HTML, CSS and JavaScript: no framework,
 no build step, no dependencies. Open `index.html` and it runs.
 
-Built as a pitch piece. The business currently has no website at all.
+Built as a proposal design for the business, which has no website of its own
+yet. Designed and developed by [Maltoki Dev](https://maltoki.dev).
+
+**Contact details are placeholders** while the proposal is with the business
+for review: phone numbers read `+92 3XX XXXXXXX`, and every call and WhatsApp
+link points at `#`, which `js/app.js` swallows so the tap does nothing. The
+booking form builds its WhatsApp message but does not open it while
+`WHATSAPP_NUMBER` is empty.
+
+**Going live:** set `WHATSAPP_NUMBER` in `js/app.js`, put the real `tel:` and
+`wa.me` links back in `index.html` (and the `telephone` in the JSON-LD), fill
+in the rates, and remove the three noindex switches described under
+Deployment.
 
 ```
 index.html          All content and structure
 css/tokens.css      Every colour, size and easing. Theme lives here.
-css/main.css        Layout and components. Reads tokens only — no literal colours.
+css/main.css        Layout and components. Reads tokens only: no literal colours.
 js/app.js           Mobile nav, scroll reveals, WhatsApp booking
 RESEARCH.md         What is known about the business, and what still isn't
 ```
@@ -20,7 +32,7 @@ RESEARCH.md         What is known about the business, and what still isn't
 
 ## Deployment
 
-Hosted on Vercel, wired to this repository. **Pushing to `main` deploys** —
+Hosted on Vercel, wired to this repository. **Pushing to `main` deploys** -
 there is no manual step, and nothing should ever be shipped with
 `vercel deploy` from a laptop, or production stops matching `main`.
 
@@ -45,7 +57,7 @@ python3 -m http.server 8940
 
 Opening `index.html` over `file://` works too.
 
-`?v=1` on the CSS and JS links is cache-busting — bump it after editing a
+`?v=1` on the CSS and JS links is cache-busting: bump it after editing a
 stylesheet or a browser may serve a stale copy.
 
 ---
@@ -53,7 +65,7 @@ stylesheet or a browser may serve a stale copy.
 ## One mode now, two later
 
 The page ships **dark only**. There is no toggle, no `localStorage`, no
-theme-switching JavaScript, and no second palette loaded on the page — nothing
+theme-switching JavaScript, and no second palette loaded on the page: nothing
 to strip out and nothing costing bytes.
 
 It is, however, built so a light mode is a small job rather than a rewrite:
@@ -62,7 +74,7 @@ It is, however, built so a light mode is a small job rather than a rewrite:
   through a variable declared in `css/tokens.css`.
 - `<html>` already carries `data-theme="dark"`.
 - `css/tokens.css` ends with a commented `[data-theme="light"]` block with the
-  values worked out, including a darkened accent — the signage lime fails
+  values worked out, including a darkened accent: the signage lime fails
   contrast on white, so the light theme drops it to `#5c9c00`.
 
 To turn it on later:
@@ -81,23 +93,23 @@ That is the whole job. Nothing else needs to change.
 **Real, sourced from their Google listing** (see `RESEARCH.md`):
 
 - Name, address, plus code, coordinates, phone, 24-hour opening
-- The five services — taken word for word off their own storefront signage
-- The brand palette — near-black and lime green, matched from the signage
+- The five services: taken word for word off their own storefront signage
+- The brand palette: near-black and lime green, matched from the signage
 - 5.0 rating from 1 review, and the review itself, attributed to Malik Wahab
-- "Driver in uniform" and the airport pickup angle — both from that review
+- "Driver in uniform" and the airport pickup angle: both from that review
 
 **Placeholder, needs the client.** Every one of these is marked in the markup
-with `class="tbd"` and renders as a dashed `Rs ——`, so nothing can ship by
+with `class="tbd"` and renders as a dashed `Rs --`, so nothing can ship by
 accident. Search the HTML for `tbd`:
 
 - **Day rates** on all four fleet cards
 - **Airport fares** for all five destination rows
-- **The fleet itself** — Corolla, Civic, Prado and Grand Cabin are the classes
+- **The fleet itself**: Corolla, Civic, Prado and Grand Cabin are the classes
   most asked for in Lahore, used as a working draft. There is a visible note
   under the fleet saying exactly that. Confirm the real models before this goes
   anywhere near a live domain.
 
-**Photography.** There is none, deliberately — no stock images that obviously
+**Photography.** There is none, deliberately: no stock images that obviously
 are not their cars. Each fleet card has a `.car__shot` slot at a fixed 16:10
 ratio with a line-drawing placeholder. To drop in a real photo, replace the
 contents of the slot:
@@ -108,7 +120,7 @@ contents of the slot:
 </div>
 ```
 
-No CSS changes needed — the ratio and rounding are already on the container.
+No CSS changes needed: the ratio and rounding are already on the container.
 
 ---
 
@@ -126,27 +138,27 @@ Every competitor studied uses WhatsApp as their primary channel too.
 
 ## Rebranding for another operator
 
-1. `js/app.js` — the two constants at the top:
+1. `js/app.js`: the two constants at the top:
 
 ```js
-var WHATSAPP_NUMBER = "923010461493";  // digits only, country code, no "+"
+var WHATSAPP_NUMBER = "923001234567";  // digits only, country code, no "+"
 var BUSINESS_NAME   = "Spring Cars";
 ```
 
-2. `css/tokens.css` — `--accent`, `--accent-hover` and `--accent-ink`.
+2. `css/tokens.css`: `--accent`, `--accent-hover` and `--accent-ink`.
 
-3. `index.html` — find and replace:
+3. `index.html`: find and replace:
 
 | Find | What it is |
 |---|---|
-| `Spring Cars` | Brand name — header, footer, title, schema |
-| `923010461493` | WhatsApp number in every `wa.me` link |
-| `+92 301 0461493` / `+923010461493` | Display and `tel:` numbers |
+| `Spring Cars` | Brand name: header, footer, title, schema |
+| `href="#"` on call and WhatsApp links | Restore as `tel:+92...` and `https://wa.me/92...` |
+| `+92 3XX XXXXXXX` | Display phone number |
 | `Canal Park` / `Gulberg 2` | Address, in the contact block and schema |
 | `maps.app.goo.gl/...` | Directions link |
 
 The `application/ld+json` block in `<head>` also carries the address, phone,
-coordinates and rating — update it or search engines will read the old ones.
+coordinates and rating: update it or search engines will read the old ones.
 
 ---
 
@@ -154,7 +166,7 @@ coordinates and rating — update it or search engines will read the old ones.
 
 - Responsive from 360px up. Navigation collapses to a full-screen panel at
   860px; the fact rail goes 4 → 2 → 1 column.
-- `prefers-reduced-motion` is respected — reveals and the status pulse stop.
+- `prefers-reduced-motion` is respected: reveals and the status pulse stop.
 - Scroll reveals fail safe: if JavaScript never runs, `.no-js` keeps everything
   visible rather than leaving the page blank.
 - No external requests except one Google Fonts stylesheet (Archivo). If it
