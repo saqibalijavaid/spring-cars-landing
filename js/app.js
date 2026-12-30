@@ -9,10 +9,10 @@
   /* ------------------------------------------------------------------------
      Config — the only values you need to touch when rebranding this page.
      WHATSAPP_NUMBER is digits only: country code, no "+", no spaces.
-     0301 0461493  ->  923010461493
+     0300 1234567  ->  923001234567
      ------------------------------------------------------------------------ */
 
-  var WHATSAPP_NUMBER = "923010461493";
+  var WHATSAPP_NUMBER = "";   // empty while this is a pitch: every contact button is a placeholder
   var BUSINESS_NAME   = "Spring Cars";
 
   var doc  = document;
@@ -142,6 +142,7 @@
       var url = "https://wa.me/" + WHATSAPP_NUMBER +
                 "?text=" + encodeURIComponent(lines.join("\n"));
 
+      if (!WHATSAPP_NUMBER) return;
       window.open(url, "_blank", "noopener");
     });
   }
@@ -152,4 +153,13 @@
 
   var year = doc.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ------------------------------------------------------------------------
+     Placeholder links: while the contact details are placeholders, links
+     pointing at "#" do nothing instead of jumping to the top of the page.
+     ------------------------------------------------------------------------ */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  }, true);
 })();
